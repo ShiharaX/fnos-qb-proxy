@@ -2,7 +2,7 @@
 
 ## 镜像
 
-镜像发布在 [ghcr.io/xxxuuu/fnos-qb-bridge](https://github.com/xxxuuu/fnos-qb-bridge/pkgs/container/fnos-qb-bridge)，可用标签示例：
+镜像发布在 [ghcr.io/shiharax/fnos-qb-proxy](https://github.com/ShiharaX/fnos-qb-proxy/pkgs/container/fnos-qb-proxy)，可用标签示例：
 
 | 标签 | 说明 |
 | --------------------------------- | ------------------ |
@@ -40,7 +40,7 @@ docker run -d \
   -e PORT=8080 \
   -p 8080:8080 \
   -v /usr/trim/var/downloadcenter:/usr/trim/var/downloadcenter:ro \
-  ghcr.io/xxxuuu/fnos-qb-bridge:latest
+  ghcr.io/shiharax/fnos-qb-proxy:latest
 ```
 
 | 参数 | 说明 |
@@ -52,7 +52,7 @@ docker run -d \
 | `-v /usr/trim/var/downloadcenter:/usr/trim/var/downloadcenter:ro` | 只读挂载较新版本 fnOS 的 UDS 所在目录 |
 | `-e PORT=8080` | 见[配置说明](#配置说明) |
 | `-p 8080:8080` | 端口映射（宿主机:容器），见[配置说明](#配置说明) |
-| `ghcr.io/xxxuuu/fnos-qb-bridge:latest` | 镜像地址与标签，可改为 `v1.0.0` 等固定版本 |
+| `ghcr.io/shiharax/fnos-qb-proxy:latest` | 镜像地址与标签，可改为 `v1.0.0` 等固定版本 |
 
 ## 配置说明
 
@@ -88,7 +88,7 @@ docker build -t fnos-qb-bridge .
 若通过 Docker Compose 部署，可在 [docker-compose.yml](./docker-compose.yml) 中将 `image` 改为本地构建：
 
 ```diff
--    image: ghcr.io/xxxuuu/fnos-qb-bridge:latest
+-    image: ghcr.io/shiharax/fnos-qb-proxy:latest
 +    build:
 +      context: .
 +      dockerfile: Dockerfile
